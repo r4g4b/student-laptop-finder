@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  --color-saver-page: #f6f6f3;
+  --color-saver-panel: #ffffff;
+  --color-saver-text: #1b1b1b;
+  --color-saver-muted: #707070;
+  --color-saver-line: #e2e2de;
+  --color-saver-accent: #15803d;
+  --color-saver-soft: #dcfce7;
+  --color-saver-on-accent: #ffffff;
+
+  --color-performance-page: #111111;
+  --color-performance-panel: #1c1c1c;
+  --color-performance-text: #f2f2f2;
+  --color-performance-muted: #a3a3a3;
+  --color-performance-line: #333333;
+  --color-performance-accent: #f97316;
+  --color-performance-soft: #3a2416;
+  --color-performance-on-accent: #111111;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-soft: var(--soft);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --page: var(--color-saver-page);
+    --panel: var(--color-saver-panel);
+    --ink: var(--color-saver-text);
+    --muted: var(--color-saver-muted);
+    --line: var(--color-saver-line);
+    --accent: var(--color-saver-accent);
+    --soft: var(--color-saver-soft);
+    --on-accent: var(--color-saver-on-accent);
+  }
+
+  html[data-theme="performance"] {
+    color-scheme: dark;
+    --page: var(--color-performance-page);
+    --panel: var(--color-performance-panel);
+    --ink: var(--color-performance-text);
+    --muted: var(--color-performance-muted);
+    --line: var(--color-performance-line);
+    --accent: var(--color-performance-accent);
+    --soft: var(--color-performance-soft);
+    --on-accent: var(--color-performance-on-accent);
+  }
+
+  body {
+    @apply flex min-h-screen flex-col bg-page text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+}
+
+@layer components {
+  .site-header {
+    @apply border-b border-line bg-panel;
+  }
+
+  .site-header-inner {
+    @apply mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3;
+  }
+
+  .site-nav {
+    @apply order-3 hidden w-full flex-col border-t border-line pt-2 md:order-2 md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-0 md:pt-0;
+  }
+
+  .site-nav.open {
+    @apply flex;
+  }
+
+  .nav-link {
+    @apply rounded px-2 py-2 text-sm font-medium text-muted transition hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+
+  .nav-link-active {
+    @apply text-ink;
+  }
+
+  .page {
+    @apply mx-auto w-full max-w-6xl flex-1 px-4 py-8;
+  }
+
+  .site-footer {
+    @apply border-t border-line bg-panel;
+  }
+
+  .site-footer-inner {
+    @apply mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-panel transition duration-200 hover:border-accent hover:shadow-sm;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-panel px-3 py-2 text-sm font-medium text-ink transition hover:border-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:opacity-85;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-medium;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-accent focus:ring-accent;
+  }
+
+  .message {
+    @apply col-span-full rounded-lg border border-dashed border-line bg-panel px-4 py-8 text-center text-sm text-muted;
+  }
+
+  .spec-table {
+    @apply w-full text-left text-sm;
+  }
+
+  .spec-table tr {
+    @apply border-b border-line last:border-b-0;
+  }
+
+  .spec-table th {
+    @apply w-36 px-4 py-3 font-medium text-muted;
+  }
+
+  .spec-table td {
+    @apply px-4 py-3;
+  }
+
+  .compare-table {
+    @apply w-full min-w-[620px] text-left text-sm;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    @apply border-b border-line px-4 py-3;
+  }
+
+  .compare-table thead th {
+    @apply bg-page font-semibold;
+  }
+
+  .compare-table tbody th {
+    @apply w-36 font-medium text-muted;
+  }
+
+  .best {
+    @apply bg-soft font-semibold text-accent;
+  }
+}
