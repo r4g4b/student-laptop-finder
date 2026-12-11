@@ -113,6 +113,10 @@ function showLaptop(item) {
 
     updateSaveButton(saveButton, nowSaved);
     updateFavoriteCount();
+
+    if (!nowSaved) {
+      updateCompareButton(compareButton, false);
+    }
   });
 
   compareButton.addEventListener("click", () => {
