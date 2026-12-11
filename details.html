@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="battery">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/laptop-1.svg" type="image/svg+xml" />
+    <title>Laptop details - Student Laptop Finder</title>
+    <script src="src/js/theme-init.js"></script>
+    <link rel="stylesheet" href="dist/output.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="mr-auto text-lg font-semibold">Laptop Finder</a>
+
+        <nav id="mainNav" class="site-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="laptops.html" class="nav-link nav-link-active" aria-current="page">Laptops</a>
+          <a href="favorites.html" class="nav-link">Favorites (<span id="favCount">0</span>)</a>
+          <a href="compare.html" class="nav-link">Compare</a>
+        </nav>
+
+        <div class="flex items-center gap-2 md:order-3">
+          <button id="themeButton" type="button" class="btn" aria-label="Switch to performance mode">
+            Performance
+          </button>
+          <button
+            id="navToggle"
+            type="button"
+            class="btn md:hidden"
+            aria-controls="mainNav"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <a href="laptops.html" class="text-sm font-medium text-muted hover:text-ink">
+        &larr; All laptops
+      </a>
+
+      <div id="details" class="mt-4"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p>Student Laptop Finder</p>
+        <p>SW302 User Interface Development · Assignment 2</p>
+      </div>
+    </footer>
+
+    <script type="module" src="src/js/details.js"></script>
+  </body>
+</html>
