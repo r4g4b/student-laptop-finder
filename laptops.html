@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="battery">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/laptop-1.svg" type="image/svg+xml" />
+    <title>Laptops - Student Laptop Finder</title>
+    <script src="src/js/theme-init.js"></script>
+    <link rel="stylesheet" href="dist/output.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="index.html" class="mr-auto text-lg font-semibold">Laptop Finder</a>
+
+        <nav id="mainNav" class="site-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="laptops.html" class="nav-link nav-link-active" aria-current="page">Laptops</a>
+          <a href="favorites.html" class="nav-link">Favorites (<span id="favCount">0</span>)</a>
+          <a href="compare.html" class="nav-link">Compare</a>
+        </nav>
+
+        <div class="flex items-center gap-2 md:order-3">
+          <button id="themeButton" type="button" class="btn" aria-label="Switch to performance mode">
+            Performance
+          </button>
+          <button
+            id="navToggle"
+            type="button"
+            class="btn md:hidden"
+            aria-controls="mainNav"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <h1 class="text-3xl font-bold">Laptops</h1>
+      <p class="mt-2 text-sm text-muted">All prices are in Egyptian pounds.</p>
+
+      <section class="mt-5 rounded-lg border border-line bg-panel p-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div class="md:col-span-2">
+            <label for="searchInput" class="field-label">Search</label>
+            <input
+              id="searchInput"
+              type="search"
+              class="field"
+              placeholder="Name or brand"
+              autocomplete="off"
+            />
+          </div>
+
+          <div>
+            <label for="maxPriceFilter" class="field-label">
+              Maximum price: <span id="maxPriceLabel">EGP 120,000</span>
+            </label>
+            <input
+              id="maxPriceFilter"
+              type="range"
+              min="20000"
+              max="120000"
+              step="1000"
+              value="120000"
+              class="w-full accent-accent"
+            />
+          </div>
+
+          <div>
+            <label for="categoryFilter" class="field-label">Category</label>
+            <select id="categoryFilter" class="field">
+              <option value="all">All categories</option>
+              <option value="ultrabook">Ultrabook</option>
+              <option value="gaming">Gaming</option>
+              <option value="2-in-1">2-in-1</option>
+              <option value="creator">Creator</option>
+              <option value="budget">Budget</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="ramFilter" class="field-label">Minimum RAM</label>
+            <select id="ramFilter" class="field">
+              <option value="0">Any RAM</option>
+              <option value="8">8 GB</option>
+              <option value="16">16 GB</option>
+              <option value="32">32 GB</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sortFilter" class="field-label">Sort by</label>
+            <select id="sortFilter" class="field">
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="battery-desc">Battery: high to low</option>
+              <option value="battery-asc">Battery: low to high</option>
+              <option value="weight-asc">Weight: light to heavy</option>
+              <option value="weight-desc">Weight: heavy to light</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <p id="resultCount" class="mt-6 text-sm text-muted" aria-live="polite">Loading laptops...</p>
+
+      <div id="laptopGrid" class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p>Student Laptop Finder</p>
+        <p>SW302 User Interface Development · Assignment 2</p>
+      </div>
+    </footer>
+
+    <script type="module" src="src/js/catalogue.js"></script>
+  </body>
+</html>
